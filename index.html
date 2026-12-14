@@ -1,340 +1,348 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>StudySpace - Student Planner</title>
-    
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
-    
+
         * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f7f5ff;
-    color: #29243b;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f5ff;
+            color: #29243b;
+        }
 
-/* Header and Navigation */
+        /* Header and Navigation */
 
-header {
-    background-color: #eae3ff;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+        header {
+            background-color: #eae3ff;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-header h2 {
-    color: #7254b8;
-}
+        header h2 {
+            color: #7254b8;
+        }
 
-nav a {
-    text-decoration: none;
-    color: #393348;
-    margin-left: 20px;
-}
+        nav a {
+            text-decoration: none;
+            color: #393348;
+            margin-left: 20px;
+        }
 
-/* Home Section */
+        /* Home Section */
 
-.home {
-    text-align: center;
-    padding: 65px 20px;
-    background-color: white;
-}
+        .home {
+            text-align: center;
+            padding: 65px 20px;
+            background-color: white;
+        }
 
-.home h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
-}
+        .home h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
 
-.home p {
-    font-size: 17px;
-    margin-bottom: 25px;
-}
+        .home p {
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
 
-.btn {
-    display: inline-block;
-    background-color: #7254b8;
-    color: white;
-    padding: 12px 24px;
-    text-decoration: none;
-    border-radius: 6px;
-}
+        .hero-btn {
+            display: inline-block;
+            background-color: #7254b8;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
 
-/* Features Section */
+        .hero-btn:hover {
+            background-color: #60449b;
+            color: white;
+        }
 
-.features {
-    padding: 40px 8%;
-    text-align: center;
-}
+        /* Features Section */
 
-.features h2 {
-    margin-bottom: 25px;
-}
+        .features {
+            padding: 40px 8%;
+            text-align: center;
+        }
 
-.features > p {
-    color: #514078;
-    margin-bottom: 15px;
-}
+        .features h2 {
+            margin-bottom: 25px;
+        }
 
-/* Feature Cards */
+        .features > p {
+            color: #514078;
+            margin-bottom: 15px;
+        }
 
-.box {
-    display: inline-block;
-    background-color: white;
-    width: 45%;
-    max-width: 400px;
-    padding: 22px;
-    margin: 10px;
-    border-radius: 10px;
-    vertical-align: top;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
+        /* Bootstrap Feature Cards */
 
-.box h3 {
-    color: #7254b8;
-    margin-bottom: 12px;
-}
+        .box {
+            display: block;
+            background-color: white;
+            width: 100%;
+            height: 100%;
+            padding: 22px;
+            margin: 0;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
 
-.box:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(80, 60, 120, 0.15);
-}
+        .box h3 {
+            color: #7254b8;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
 
-/* Daily Study Goal */
+        .box p {
+            color: #514078;
+        }
 
-.goal-details {
-    margin-top: 15px;
-}
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(80, 60, 120, 0.15);
+        }
 
-.goal-details p {
-    margin: 8px 0;
-}
+        /* Daily Study Goal */
 
-.goal-details progress {
-    width: 85%;
-    height: 14px;
-    accent-color: #7254b8;
-    margin-top: 8px;
-}
+        .goal-details {
+            margin-top: 15px;
+        }
 
-/* Timetable */
+        .goal-details p {
+            margin: 8px 0;
+        }
 
-.timetable {
-    background-color: white;
-    padding: 25px;
-    margin: 30px 10px 10px;
-    border-radius: 12px;
-    overflow-x: auto;
-}
+        .goal-details progress {
+            width: 85%;
+            height: 14px;
+            accent-color: #7254b8;
+            margin-top: 8px;
+        }
 
-.timetable h2,
-.task-manager h2,
-.resources h2 {
-    color: #7254b8;
-    margin-bottom: 8px;
-}
+        /* Timetable */
 
-.timetable p,
-.task-manager p,
-.resources p {
-    color: #514078;
-    margin-bottom: 18px;
-}
+        .timetable {
+            background-color: white;
+            padding: 25px;
+            margin: 30px 10px 10px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
 
-.timetable table,
-.task-manager table {
-    width: 100%;
-    border-collapse: collapse;
-}
+        .timetable h2,
+        .task-manager h2,
+        .resources h2 {
+            color: #7254b8;
+            margin-bottom: 8px;
+        }
 
-.timetable th,
-.timetable td,
-.task-manager th,
-.task-manager td {
-    padding: 12px;
-    border: 1px solid #e5def5;
-    text-align: center;
-}
+        .timetable p,
+        .task-manager p,
+        .resources p {
+            color: #514078;
+            margin-bottom: 18px;
+        }
 
-.timetable th,
-.task-manager th {
-    background-color: #eae3ff;
-    color: #514078;
-}
+        .timetable table,
+        .task-manager table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-.timetable tr:nth-child(even),
-.task-manager tr:nth-child(even) {
-    background-color: #f7f5ff;
-}
+        .timetable th,
+        .timetable td,
+        .task-manager th,
+        .task-manager td {
+            padding: 12px;
+            border: 1px solid #e5def5;
+            text-align: center;
+        }
 
-/* Task Manager */
+        .timetable th,
+        .task-manager th {
+            background-color: #eae3ff;
+            color: #514078;
+        }
 
-.task-manager {
-    background-color: white;
-    padding: 25px;
-    margin: 25px 10px 10px;
-    border-radius: 12px;
-    overflow-x: auto;
-}
+        .timetable tr:nth-child(even),
+        .task-manager tr:nth-child(even) {
+            background-color: #f7f5ff;
+        }
 
-.task-manager td:last-child {
-    color: #60449b;
-    font-weight: bold;
-}
+        /* Task Manager */
 
-/* Study Resources */
+        .task-manager {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 10px 10px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
 
-.resources {
-    background-color: white;
-    padding: 25px;
-    margin: 25px 10px 10px;
-    border-radius: 12px;
-    text-align: center;
-}
+        .task-manager td:last-child {
+            color: #60449b;
+            font-weight: bold;
+        }
 
-.resource-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
+        /* Study Resources */
 
-.resource-links a {
-    background-color: #eee8ff;
-    color: #60449b;
-    padding: 12px 18px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: 0.3s;
-}
+        .resources {
+            background-color: white;
+            padding: 25px;
+            margin: 25px 10px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
 
-.resource-links a:hover {
-    background-color: #7254b8;
-    color: white;
-}
+        .resource-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
 
-/* About Section */
+        .resource-links a {
+            background-color: #eee8ff;
+            color: #60449b;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
 
-.about {
-    background-color: white;
-    text-align: center;
-    padding: 35px 12%;
-}
+        .resource-links a:hover {
+            background-color: #7254b8;
+            color: white;
+        }
 
-.about h2 {
-    margin-bottom: 12px;
-}
+        /* About Section */
 
-/* Footer */
+        .about {
+            background-color: white;
+            text-align: center;
+            padding: 35px 12%;
+        }
 
-footer {
-    background-color: #29243b;
-    color: white;
-    text-align: center;
-    padding: 18px;
-}
+        .about h2 {
+            margin-bottom: 12px;
+        }
 
-/* Keyboard Accessibility */
+        /* Footer */
 
-a:focus-visible {
-    outline: 2px solid #7254b8;
-    outline-offset: 3px;
-}
+        footer {
+            background-color: #29243b;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
 
-/* Responsive Design */
+        /* Keyboard Accessibility */
 
-@media (max-width: 768px) {
+        a:focus-visible {
+            outline: 2px solid #7254b8;
+            outline-offset: 3px;
+        }
 
-    .box {
-        width: 90%;
-        max-width: 400px;
-        margin: 10px auto;
-        display: block;
-    }
+        /* Responsive Design */
 
-    .features,
-    .about {
-        padding: 30px 5%;
-    }
+        @media (max-width: 768px) {
 
-    .timetable,
-    .task-manager,
-    .resources {
-        margin: 20px 0;
-        padding: 15px;
-    }
+            .features,
+            .about {
+                padding: 30px 5%;
+            }
 
-    .timetable table,
-    .task-manager table {
-        min-width: 550px;
-    }
+            .timetable,
+            .task-manager,
+            .resources {
+                margin: 20px 0;
+                padding: 15px;
+            }
 
-    .resource-links {
-        flex-direction: column;
-    }
+            .timetable table,
+            .task-manager table {
+                min-width: 550px;
+            }
 
-    .resource-links a {
-        text-align: center;
-    }
+            .resource-links {
+                flex-direction: column;
+            }
 
-    .timetable,
-    .task-manager {
-        -webkit-overflow-scrolling: touch;
-    }
-}
+            .resource-links a {
+                text-align: center;
+            }
 
-@media (max-width: 600px) {
+            .timetable,
+            .task-manager {
+                -webkit-overflow-scrolling: touch;
+            }
+        }
 
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
+        @media (max-width: 600px) {
 
-    nav {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
 
-    nav a {
-        margin: 4px;
-    }
+            nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
 
-    .home h1 {
-        font-size: 28px;
-    }
-}
+            nav a {
+                margin: 4px;
+            }
 
-@media (max-width: 480px) {
+            .home h1 {
+                font-size: 28px;
+            }
+        }
 
-    .home h1 {
-        font-size: 26px;
-    }
+        @media (max-width: 480px) {
 
-    .home {
-        padding: 35px 5%;
-    }
+            .home h1 {
+                font-size: 26px;
+            }
 
-    .features h2,
-    .about h2 {
-        font-size: 22px;
-    }
-}
+            .home {
+                padding: 35px 5%;
+            }
+
+            .features h2,
+            .about h2 {
+                font-size: 22px;
+            }
+        }
 
     </style>
-
 
 </head>
 
 <body>
+
+    <!-- Header and Navigation -->
 
     <header>
         <h2>StudySpace</h2>
@@ -346,179 +354,256 @@ a:focus-visible {
             <a href="#contact">Contact</a>
         </nav>
     </header>
-<main>
-    <section class="home" id="home">
-        <h1>Your Space to Study Better</h1>
-        <p>Organise your schedule, manage your tasks and make learning easier.</p>
-        <a href="#features" class="btn">Explore StudySpace</a>
-    </section>
 
-    <section class="features" id="features">
+    <main>
 
-        <h2>Your StudySpace</h2>
-        <p>Everything you need to organise your studies.</p>
+        <!-- Home Section -->
 
-        <div class="box">
-            <h3>Study Timetable</h3>
-            <p>Organise your daily study hours and weekly schedule.</p>
-        </div>
+        <section class="home" id="home">
+            <h1>Your Space to Study Better</h1>
 
-        <div class="box">
-            <h3>Task Manager</h3>
-            <p>Keep track of assignments and upcoming deadlines.</p>
-        </div>
+            <p>
+                Organise your schedule, manage your tasks
+                and make learning easier.
+            </p>
 
-        <div class="box">
-            <h3>Study Resources</h3>
-            <p>Keep your notes and learning materials organised.</p>
-        </div>
+            <a href="#features" class="hero-btn">
+                Explore StudySpace
+            </a>
+        </section>
 
-        <div class="box">
-            <h3>Daily Study Goal</h3>
-            <p>Set a daily target and keep track of your progress.</p>
+        <!-- Features Section -->
 
-            <div class="goal-details">
-                <p>Daily Target: 5 Hours</p>
-                <p>Hours Completed: 2 Hours</p>
-                <p>Progress: 40%</p>
-                <progress value="40" max="100"></progress>
+        <section class="features" id="features">
+
+            <h2>Your StudySpace</h2>
+
+            <p>Everything you need to organise your studies.</p>
+
+            <!-- Bootstrap Responsive Grid -->
+
+            <div class="container">
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="box">
+                            <h3>Study Timetable</h3>
+                            <p>
+                                Organise your daily study hours
+                                and weekly schedule.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="box">
+                            <h3>Task Manager</h3>
+                            <p>
+                                Keep track of assignments
+                                and upcoming deadlines.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="box">
+                            <h3>Study Resources</h3>
+                            <p>
+                                Keep your notes and learning
+                                materials organised.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="box">
+                            <h3>Daily Study Goal</h3>
+
+                            <p>
+                                Set a daily target and keep
+                                track of your progress.
+                            </p>
+
+                            <div class="goal-details">
+                                <p>Daily Target: 5 Hours</p>
+                                <p>Hours Completed: 2 Hours</p>
+                                <p>Progress: 40%</p>
+
+                                <progress value="40" max="100"></progress>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-        </div>
 
-        <div class="timetable">
-            <h2>My Weekly Timetable</h2>
-            <p>Plan your study sessions throughout the week.</p>
+            <!-- Weekly Timetable -->
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Day</th>
-                        <th>Morning</th>
-                        <th>Afternoon</th>
-                        <th>Evening</th>
-                    </tr>
-                </thead>
+            <div class="timetable">
 
-                <tbody>
-                    <tr>
-                        <td>Monday</td>
-                        <td>Mathematics</td>
-                        <td>Programming</td>
-                        <td>Revision</td>
-                    </tr>
+                <h2>My Weekly Timetable</h2>
 
-                    <tr>
-                        <td>Tuesday</td>
-                        <td>Physics</td>
-                        <td>Web Technology</td>
-                        <td>Practice</td>
-                    </tr>
+                <p>
+                    Plan your study sessions throughout the week.
+                </p>
 
-                    <tr>
-                        <td>Wednesday</td>
-                        <td>Mathematics</td>
-                        <td>Programming</td>
-                        <td>Revision</td>
-                    </tr>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Morning</th>
+                            <th>Afternoon</th>
+                            <th>Evening</th>
+                        </tr>
+                    </thead>
 
-                    <tr>
-                        <td>Thursday</td>
-                        <td>Physics</td>
-                        <td>Web Technology</td>
-                        <td>Practice</td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <td>Monday</td>
+                            <td>Mathematics</td>
+                            <td>Programming</td>
+                            <td>Revision</td>
+                        </tr>
 
-                    <tr>
-                        <td>Friday</td>
-                        <td>Mathematics</td>
-                        <td>Assignments</td>
-                        <td>Revision</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Physics</td>
+                            <td>Web Technology</td>
+                            <td>Practice</td>
+                        </tr>
 
-        <div class="task-manager">
-            <h2>My Tasks</h2>
-            <p>Keep track of your assignments and deadlines.</p>
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Mathematics</td>
+                            <td>Programming</td>
+                            <td>Revision</td>
+                        </tr>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Task</th>
-                        <th>Subject</th>
-                        <th>Due Date</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Physics</td>
+                            <td>Web Technology</td>
+                            <td>Practice</td>
+                        </tr>
 
-                <tbody>
-                    <tr>
-                        <td>HTML Practical</td>
-                        <td>IWT</td>
-                        <td>18/12/2026</td>
-                        <td>Pending</td>
-                    </tr>
+                        <tr>
+                            <td>Friday</td>
+                            <td>Mathematics</td>
+                            <td>Assignments</td>
+                            <td>Revision</td>
+                        </tr>
+                    </tbody>
+                </table>
 
-                    <tr>
-                        <td>Programming Assignment</td>
-                        <td>FCS</td>
-                        <td>20/12/2026</td>
-                        <td>Pending</td>
-                    </tr>
-
-                    <tr>
-                        <td>Mathematics Revision</td>
-                        <td>LAC</td>
-                        <td>22/12/2026</td>
-                        <td>Completed</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="resources">
-            <h2>Study Resources</h2>
-            <p>Explore useful platforms to support your learning.</p>
-
-            <div class="resource-links">
-                <a href="https://nptel.ac.in/"
-                   target="_blank" rel="noopener noreferrer">
-                    Lecture Materials
-                </a>
-
-                <a href="https://openstax.org/"
-                   target="_blank" rel="noopener noreferrer">
-                    E-books
-                </a>
-
-                <a href="https://swayam.gov.in/"
-                   target="_blank" rel="noopener noreferrer">
-                    Online Courses
-                </a>
-
-                <a href="https://developer.mozilla.org/"
-                   target="_blank" rel="noopener noreferrer">
-                    Web Technology Reference
-                </a>
             </div>
-        </div>
 
-    </section>
+            <!-- Task Manager -->
 
-    <section class="about" id="about">
-        <h2>About StudySpace</h2>
+            <div class="task-manager">
 
-        <p>
-            StudySpace is a student-focused platform designed to make
-            academic planning simpler. It brings schedules, tasks and
-            study resources together in one organised space.
-        </p>
-    </section>
-</main>
+                <h2>My Tasks</h2>
+
+                <p>
+                    Keep track of your assignments and deadlines.
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>HTML Practical</td>
+                            <td>IWT</td>
+                            <td>18/12/2026</td>
+                            <td>Pending</td>
+                        </tr>
+
+                        <tr>
+                            <td>Programming Assignment</td>
+                            <td>FCS</td>
+                            <td>20/12/2026</td>
+                            <td>Pending</td>
+                        </tr>
+
+                        <tr>
+                            <td>Mathematics Revision</td>
+                            <td>LAC</td>
+                            <td>22/12/2026</td>
+                            <td>Completed</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Study Resources -->
+
+            <div class="resources">
+
+                <h2>Study Resources</h2>
+
+                <p>
+                    Explore useful platforms to support your learning.
+                </p>
+
+                <div class="resource-links">
+
+                    <a href="https://nptel.ac.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Lecture Materials
+                    </a>
+
+                    <a href="https://openstax.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        E-books
+                    </a>
+
+                    <a href="https://swayam.gov.in/"
+                       target="_blank" rel="noopener noreferrer">
+                        Online Courses
+                    </a>
+
+                    <a href="https://developer.mozilla.org/"
+                       target="_blank" rel="noopener noreferrer">
+                        Web Technology Reference
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+
+        <section class="about" id="about">
+
+            <h2>About StudySpace</h2>
+
+            <p>
+                StudySpace is a student-focused platform designed
+                to make academic planning simpler. It brings
+                schedules, tasks and study resources together
+                in one organised space.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
     <footer id="contact">
         <p>StudySpace | A Student Study Planner</p>
     </footer>
 
 </body>
 </html>
+
